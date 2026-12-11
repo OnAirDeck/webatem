@@ -244,9 +244,9 @@ style attribute and undo x-show. {% endcomment %}
                                                 :class="($store.atem.state.auxOutputs?.['aux' + a] === s.source)
                                                     ? 'btn btn-sm source-btn bg-red-600 border-red-600 text-white shadow-lg shadow-red-500/40 hover:bg-red-700'
                                                     : 'btn btn-sm btn-outline source-btn hover:border-red-300'"
-                                                :title="'Aux ' + a + ' ← ' + s.long"
+                                                :title="'Aux ' + a + ' ← ' + (s.long || s.source)"
                                                 @click="$store.atem.send('set_aux_output', {aux_channel: a - 1, input_source: s.source})"
-                                                x-text="s.short"
+                                                x-text="s.short || s.long || s.source"
                                                 class="font-semibold text-xs leading-tight w-full min-w-0 h-auto"
                                                 style="min-height: 2.5rem;">
                                             </button>
