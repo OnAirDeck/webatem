@@ -1,5 +1,41 @@
 <p align="center"><img src="docs/brand/banner.png" alt="webATEM. Browser control for ATEM switchers. Run the server, open a tab, cut the show." width="100%"></p>
 
+> [!NOTE]
+> **This is the [OnAirDeck](https://github.com/OnAirDeck) fork of [WebATEM](https://github.com/lucas-romanenko/webatem)**
+> by Lucas Romanenko (MIT), branch **`regiehub`**. It tracks upstream releases and adds one thing:
+> an **Aux panel** on the control page. Everything below is the upstream documentation.
+
+<table>
+<tr><td>
+
+### 🎚️ What the fork adds
+
+| | Change | Why |
+|---|---|---|
+| 🟥 | **Aux panel** on the control page: one row of source buttons per Aux output (from the switcher's topology), the routed source lit red like Program | In a venue, Aux outputs feed projectors, overflow screens or a streaming encoder: they are *live in the room* and must be switchable as easily as Program |
+| 🏷️ | Sources without a short name get a readable label | Some inputs only expose a long name |
+| 🎨 | Compiled `webatem.css` committed | `pipx install git+…@regiehub` gets a styled UI without the CI build |
+
+Install the fork: `pipx install "git+https://github.com/OnAirDeck/webatem@regiehub"`
+
+</td></tr>
+<tr><td>
+
+### 🧩 Part of OnAirDeck
+
+| | Project | Role |
+|---|---|---|
+| 🔴 | [**RegieHub**](https://github.com/OnAirDeck/regiehub) | The hub: one console for the whole control room, Composer, AI control (MCP), on-air tally, passkey access |
+| 🖥️ | [**FeedBridge**](https://github.com/OnAirDeck/feedbridge) | Network sources (NDI, YouTube, cameras, files, AirPlay) to two HDMI outputs; works standalone |
+| 🎚️ | **WebATEM fork** (this repo) | Blackmagic ATEM switcher in the browser, plus the Aux panel |
+| 🎛️ | [**WebHMX**](https://github.com/OnAirDeck/webhmx) | Panasonic AG-HMX100 switcher over RS-232C, same look |
+| 📽️ | [**WebJVC**](https://github.com/OnAirDeck/webjvc) | JVC D-ILA projectors over the network: power and HDMI input |
+
+</td></tr>
+</table>
+
+---
+
 **Browser control for ATEM switchers.** Run the server on a Mac, a Windows
 PC or a Linux box, and control your ATEMs in a browser from any device on
 the network: desktop, laptop, tablet or phone. WebATEM finds the switchers
